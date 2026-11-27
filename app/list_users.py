@@ -1,13 +1,9 @@
 # list_users.py
 import mysql.connector
 
-MYSQL_CONFIG = {
-    "host": "127.0.0.1",
-    "port": 3307,
-    "user": "authuser",
-    "password": "***REMOVED***",
-    "database": "authdb",
-}
+from db_config import get_mysql_config
+
+MYSQL_CONFIG = get_mysql_config()
 
 def main():
     conn = mysql.connector.connect(**MYSQL_CONFIG)

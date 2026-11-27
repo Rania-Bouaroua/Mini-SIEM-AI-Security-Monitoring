@@ -3,18 +3,14 @@ from datetime import datetime
 import os
 from flask import request
 import mysql.connector
+
+from db_config import get_mysql_config
 from werkzeug.security import check_password_hash
 
 # -----------------------------
 # CONFIG MYSQL
 # -----------------------------
-MYSQL_CONFIG = {
-    "host": "127.0.0.1",   # si MySQL est dans Docker (3307:3306)
-    "port": 3307,
-    "user": "authuser",
-    "password": "***REMOVED***",
-    "database": "authdb",
-}
+MYSQL_CONFIG = get_mysql_config()
 
 LOG_FILE = os.path.join(os.path.dirname(__file__), "../logs/auth_app.log")
 

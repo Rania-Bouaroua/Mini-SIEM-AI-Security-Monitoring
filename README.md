@@ -225,7 +225,10 @@ $env:MYSQL_ROOT_PASSWORD = Read-Host "MySQL root password" -MaskInput
 $env:MYSQL_PASSWORD = Read-Host "MySQL application password" -MaskInput
 ```
 
-The application must use corresponding database credentials.
+The Flask application and the helper scripts (`app/add_user.py`, `app/list_users.py`) read the same
+`MYSQL_PASSWORD` variable through `app/db_config.py`, so run them from the same terminal session.
+Optional overrides: `MYSQL_HOST` (default `127.0.0.1`), `MYSQL_PORT` (`3307`), `MYSQL_USER` (`authuser`),
+`MYSQL_DATABASE` (`authdb`).
 
 ### 4. Start the infrastructure
 

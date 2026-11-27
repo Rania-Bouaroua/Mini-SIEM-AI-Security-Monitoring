@@ -1,14 +1,10 @@
 # users.py
 import mysql.connector
+
+from db_config import get_mysql_config
 from werkzeug.security import generate_password_hash, check_password_hash
 
-MYSQL_CONFIG = {
-    "host": "127.0.0.1",
-    "port": 3307,
-    "user": "authuser",
-    "password": "***REMOVED***",
-    "database": "authdb",
-}
+MYSQL_CONFIG = get_mysql_config()
 
 def db_connect():
     return mysql.connector.connect(**MYSQL_CONFIG)
