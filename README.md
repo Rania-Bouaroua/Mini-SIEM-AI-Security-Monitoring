@@ -225,6 +225,9 @@ $env:MYSQL_ROOT_PASSWORD = Read-Host "MySQL root password" -MaskInput
 $env:MYSQL_PASSWORD = Read-Host "MySQL application password" -MaskInput
 ```
 
+Alternatively, copy `elastic/.env.example` to `elastic/.env` (ignored by Git) and set the values there;
+Docker Compose reads it automatically. Keep a copy of these passwords in a password manager.
+
 The Flask application and the helper scripts (`app/add_user.py`, `app/list_users.py`) read the same
 `MYSQL_PASSWORD` variable through `app/db_config.py`, so run them from the same terminal session.
 Optional overrides: `MYSQL_HOST` (default `127.0.0.1`), `MYSQL_PORT` (`3307`), `MYSQL_USER` (`authuser`),
